@@ -1,0 +1,29 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/breast_cancer.csv
+      hash: md5
+      md5: 24d9881fad8cfb3d94f5276d372e422b
+      size: 121955
+    - path: src/train.py
+      hash: md5
+      md5: 4c8143c515ed404a950f1b04b7320ba3
+      size: 662
+    outs:
+    - path: model.pkl
+      hash: md5
+      md5: 750f7a0b62463bfe11dff7324c3ae47c
+      size: 317818
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: model.pkl
+      hash: md5
+      md5: 750f7a0b62463bfe11dff7324c3ae47c
+      size: 317818
+    - path: src/evaluate.py
+      hash: md5
+      md5: c032479ccf97a1efd17ab17259d6c18f
+      size: 622
